@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic element</title>
+</head>
+<body>
+    <!-- Not exist in dom but create dynamically in script -->
+    <h1></h1>
+    <div id="container"></div>
+    <button id="button">Click</button>
+    <script>
+        const button = document.getElementById('button');
+        const container = document.getElementById('container');
+        let count =1;
+
+        button.addEventListener('click', () =>{
+            const name = document.createElement("li");
+            name.innerText = count;
+            container.appendChild(name);
+            count++;
+        });
+    </script>
+</body>
+</html>

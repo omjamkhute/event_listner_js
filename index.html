@@ -6,6 +6,72 @@
     <title>Event listner</title>
 </head>
 <body>
-    <h1>Event listner</h1>
-    <script src="app.js"></script>
+    <h1 id="title">Event listner</h1>
+
+    <!-- <button onclick="buttonc()">Push</button>
+
+    <script>
+          function buttonc(){
+            alert("you click buttton");
+          }
+    </script>  -->
+
+    <!-- or -->
+
+     <!-- <button id="clickb">Sign in</button>
+     <script>
+        const button = document.getElementById("clickb");
+
+       button.onclick =  () => {
+        alert("button press");
+       };
+
+     </script>  or -->
+
+
+       <!-- best way to done for resolve ambugity-->
+     <button id="clickb">Sign in</button>
+
+     <!-- <script>
+        const button = document.getElementById("clickb");
+         
+        function buttonc (){
+          alert("press done");
+        }
+        button.addEventListener('click', buttonc);
+     </script>
+      -->
+
+  <!-- suppose 2 script with same element this approach both-->
+  <!-- <script>
+    const name = document.getElementById("title");
+
+    function seconF(){
+
+     if( title.style.color === "blue"){
+      title.style.color = "red";
+     }
+
+     else if(title.style.color === "red"){
+      title.style.color = "green";
+     }
+     else{
+      title.style.color = "blue";
+     }
+   
+    }
+    button.addEventListener("click", seconF);
+  </script> -->
+<!-- it avoid override-->
+
+
+<!-- remove all while click-->
+ <script>
+  const allc = document.querySelector("body").children;
+ for (let i = 0; i < allc.length; i++){
+  allc.item(i).addEventListener('click', ()=>{
+    allc.item(i).remove();
+  })
+ }
+ </script>
 </html>
